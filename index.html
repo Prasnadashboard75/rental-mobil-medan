@@ -861,7 +861,7 @@ function renderAdmin(){
   if(!cars.length){ box.innerHTML = '<div class="data-box">Belum ada mobil. Klik "Tambah Mobil Baru".</div>'; return; }
   box.innerHTML = cars.map(function(c){
     var rented = isRented(c);
-    return '<div class="frow">'
+    return '<div class="frow" data-id="'+esc(c.id)+'">'
       + (c.img ? '<img src="'+c.img+'" alt="">' : '<div class="thumb">🚗</div>')
       + '<div class="fi"><b>'+esc(c.name)+'</b><span>'+esc(c.type)+" • "+c.seats+" kursi • "+rupiah(c.price)+"/hari"+(rented&&c.rentedUntil?" • s/d "+fmtDate(c.rentedUntil):"")+'</span></div>'
       + '<span class="pill '+(rented?"no":"ok")+'">'+(rented?"DIRENTAL":"TERSEDIA")+'</span>'
@@ -1140,6 +1140,16 @@ function bind(){
     else if(act==="edit"){ if(admin) editCar(id); }
     else if(act==="toggle"){ if(admin) quickStatus(id); }
     else if(act==="del"){ if(admin) delCar(id); }
+  });
+  // Tombol pada daftar Armada di Panel Admin
+  $("#fleetList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-a]"); if(!b || !admin) return;
+    var row = b.closest(".frow"); if(!row) return;
+    var id = row.getAttribute("data-id");
+    var act = b.getAttribute("data-a");
+    if(act==="edit") editCar(id);
+    else if(act==="toggle") quickStatus(id);
+    else if(act==="del") delCar(id);
   });
   $("#bkDays").addEventListener("input", updateEst);
   $("#bkSend").addEventListener("click", function(){
